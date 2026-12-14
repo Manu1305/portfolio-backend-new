@@ -14,8 +14,30 @@ export const openrouter = new OpenAI({
 // NOT 'openrouter/free' — that's a load-balanced alias across ALL free models,
 // including reasoning models (burn their token budget on hidden reasoning
 // before ever writing a real answer), coding-agent models, and even a content-
-// moderation classifier. Pin to one actual general-purpose instruct model.
-export const OPENROUTER_MODEL = process.env.OPENROUTER_MODEL || 'nvidia/nemotron-nano-9b-v2:free';
+// moderation classifier. Pin to actual general-purpose instruct models.
+//
+// Free models get withdrawn without notice, so one model is never enough:
+// OPENROUTER_MODEL (comma-separated, optional) is tried first, then these.
+const DEFAULT_MODELS = [
+  'nvidia/nemotron-3.5-super-vl:free',
+  'nvidia/nemotron-3.5-lightning:free',
+  'google/gemma-4-31b-it:free',
+];
+// withdrawn by OpenRouter — skipped even if an old env var still names them
+const RETIRED_MODELS = new Set(['nvidia/nemotron-nano-9b-v2:free']);
+
+const configuredModels = (process.env.OPENROUTER_MODEL || '')
+  .split(',')
+  .map((m) => m.trim())
+  .filter(Boolean);
+
+// OpenRouter accepts at most 3 entries in `models`
+export const OPENROUTER_MODELS = [...new Set([...configuredModels, ...DEFAULT_MODELS])]
+  .filter((m) => !RETIRED_MODELS.has(m))
+  .slice(0, 3);
+
+// spread into a chat.completions request: primary model + ordered fallbacks
+export const modelParams = { model: OPENROUTER_MODELS[0], models: OPENROUTER_MODELS };
 
 // Used by the AI Image Studio — every entry must accept image input. Same rule
 // as above: pinned instruct models, not reasoning models and not the free alias.

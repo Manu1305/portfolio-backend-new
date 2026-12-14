@@ -1,4 +1,4 @@
-import { openrouter, OPENROUTER_MODEL } from '../../config/openrouter.js';
+import { openrouter, modelParams } from '../../config/openrouter.js';
 import Reading from './reading.model.js';
 
 export const DISCLAIMER = 'For entertainment purposes only — not a real prediction.';
@@ -31,7 +31,7 @@ Be honest and varied in tone — do NOT default to vague positivity. If the read
 Respond with ONLY valid JSON, no markdown, no extra text: {"yearReading": "...", "dayReading": "..."}`;
 
   const completion = await openrouter.chat.completions.create({
-    model: OPENROUTER_MODEL,
+    ...modelParams,
     // generous budget: several free-tier models do hidden step-by-step
     // reasoning before the real answer, and that reasoning eats into
     // max_tokens too — too small a limit truncates before real content appears

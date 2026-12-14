@@ -6,7 +6,7 @@ A complete reference of everything the portfolio site currently says about Manu 
 
 - **Name:** Manu Krishnan
 - **Role:** Full-Stack Software Engineer
-- **Location:** India — based in Bangalore
+- **Location:** Based in Thiruvalla, Kerala, India. Takes freelance projects locally (Thiruvalla, Chengannur and nearby), in Bangalore, and remotely worldwide
 - **Experience:** 4+ years
 - **Availability:** Open to freelance work
 - **One-line tagline:** "A Software Engineer with 4+ years of experience. Specialist in the MERN stack, cloud platforms, and cross-platform mobile development."
@@ -19,14 +19,12 @@ A complete reference of everything the portfolio site currently says about Manu 
   - BCA · Builder · Problem Solver
   - Turning Ideas into Products
 
-  > Note: that last-but-one title still says "BCA," but the BCA-degree mentions in `About.jsx` and the "BCA + Company Switch" milestone in `Journey.jsx` were removed/commented out in your own recent edits. Worth deciding if you want the Hero title updated too, for consistency.
-
 ## Stats (as shown on the site)
 
 | Stat | Value |
 |---|---|
 | Years of experience | 4+ |
-| Projects built | 50+ |
+| Projects built | 30+ |
 | Technologies | 10+ |
 | Industries | 12+ |
 
@@ -40,10 +38,10 @@ A complete reference of everything the portfolio site currently says about Manu 
 ## My Story — full timeline (from `Journey.jsx`)
 
 1. **School Days — GHSS Kallooppara & NSS Kaviyoor** 📚
-   My roots. Schooling at GHSS Kallooppara built my foundation. Then Plus Two at NSS Kaviyoor — honestly, I hated it. The constant pressure, the over-torture to study, the teachers breathing down your neck.
+   My roots. Schooling at GHSS Kallooppara built my foundation. Then Plus Two at NSS Kaviyoor, where the pressure to study never let up.
 
 2. **Next Chapter — Mechanical Engineering, Found My People** 🚗 *(Setback)*
-   Joined Mechanical Engineering. Loved the college life, the politics, the friendships. Academics suffered — graduated carrying a pile of arrears. Not my proudest moment, but I lived it fully.
+   Joined Mechanical Engineering. Loved the college life, the politics, the friendships. Academics took a back seat, but I lived it fully.
 
 3. **Government Attempt #1 — NIA Exam, Cleared It** 📋 *(Almost)*
    Cracked the NIA written exam — proved I could compete when I put my mind to it. Didn't make it through the full process, but passing it gave me a quiet confidence I carried forward.
@@ -51,8 +49,8 @@ A complete reference of everything the portfolio site currently says about Manu 
 4. **Government Attempt #2 — Kerala Police Exam, Passed, Then a Broken Leg** 🦵 *(Almost)*
    Cleared the Kerala Police written exam too. But during the physical examination, I broke my leg playing kabaddi. The door slammed shut — not because I wasn't capable, but because life had a completely different plan for me.
 
-5. **Rock Bottom — Breakups, Setbacks & Silence** 🌑 *(Setback)*
-   Relationships fell apart. Career felt stuck. Everyone had a plan except me. I had nothing but time — and one open browser tab.
+5. **Rock Bottom — Setbacks & Silence** 🌑 *(Setback)*
+   Career felt stuck. Everyone had a plan except me. I had nothing but time — and one open browser tab.
 
 6. **The Turn — Self-Taught: YouTube, Docs & Stubbornness** 💻 *(Turning Point)*
    No bootcamp. No mentor. No CS degree. Just YouTube tutorials, Stack Overflow, and sheer stubbornness. I coded every day until things clicked.
@@ -66,14 +64,23 @@ A complete reference of everything the portfolio site currently says about Manu 
 9. **Today — US-Based Company · Bangalore** 🏆 *(Win)*
    Now working at a reputed US-based company in Bangalore. Still the same guy from Kerala who had nothing but YouTube and WiFi — just a lot more commits.
 
-## Projects (12 shown on the site — all client names are confidential by design)
+## Recent works (real clients, shown by name on the site)
+
+- Marketboats
+- Applaunch
+- Findu — mobile app (Germany)
+- Wings and Wonders
+- Rocksun Solar
+
+No further details about these clients are available here; do not guess what was built for them. Any client not listed above is confidential.
+
+## Projects (11 representative examples shown on the site, not tied to named clients)
 
 | Title | Category | Description | Tech Stack |
 |---|---|---|---|
 | Multi-Vendor Shopping Platform | E-Commerce | Full-stack marketplace with vendor dashboards, product management, Stripe payments, order tracking, and customer reviews. | React, Node.js, MongoDB, Stripe, AWS S3 |
 | On-Demand Service App | Mobile | React Native app connecting customers with local service providers — real-time booking, GPS tracking, and in-app payments. | React Native, Expo, Firebase, Google Maps |
 | Real-Time Messaging Platform | Chat | WhatsApp-style chat app with group rooms, media sharing, read receipts, push notifications, and end-to-end encryption. | Socket.io, Node.js, React, Redis, MongoDB |
-| Online Casino Platform | Gambling | Real-money gaming platform with slot games, live dealer integration, wallet management, KYC verification, and admin controls. | React, Node.js, PostgreSQL, WebSocket, AWS |
 | Creative Agency Portfolio | Portfolio | Animated portfolio site for a design agency with GSAP transitions, CMS integration, contact forms, and SEO optimization. | Next.js, GSAP, Tailwind CSS, Sanity CMS |
 | Hospital Management System | Healthcare | End-to-end HMS with patient records, appointment scheduling, pharmacy inventory, billing, and doctor dashboards. | React, Express, MySQL, Chart.js, Docker |
 | Food Ordering & Delivery App | Food Delivery | Multi-restaurant food delivery platform with live order tracking, restaurant POS integration, and rider management. | React Native, Node.js, MongoDB, Socket.io, Maps API |
@@ -83,7 +90,7 @@ A complete reference of everything the portfolio site currently says about Manu 
 | Learning Management System | EdTech | LMS with video courses, quizzes, certificates, student progress tracking, and live classes via WebRTC. | React, Express, MySQL, WebRTC, Stripe |
 | Fleet & Delivery Tracker | Logistics | Logistics dashboard with real-time vehicle tracking, route optimization, driver app, and automated delivery reports. | React, Node.js, PostgreSQL, Google Maps, Docker |
 
-> Site footnote: "These are representative examples — all client projects are confidential."
+> Site footnote: "These are representative examples — some client work is confidential."
 
 ## Contact & Socials
 
@@ -92,7 +99,7 @@ A complete reference of everything the portfolio site currently says about Manu 
 - **GitHub:** https://github.com/Manu1305
 - **LinkedIn:** https://www.linkedin.com/in/manu1305
 - **Instagram:** https://www.instagram.com/manu_krishnan1305/
-- **Location:** Bangalore, India
+- **Location:** Thiruvalla, Kerala, India
 
 ## Footer tagline
 

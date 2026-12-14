@@ -1,13 +1,14 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
-import { openrouter as client, OPENROUTER_MODEL as MODEL } from '../../config/openrouter.js';
+import { openrouter as client, modelParams } from '../../config/openrouter.js';
 import { saveContact } from '../contacts/contact.service.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const aboutMe = readFileSync(join(__dirname, 'aboutme.md'), 'utf8');
 
-const MAX_TOKENS = 1024;
+// generous — free models can spend tokens on hidden reasoning before answering
+const MAX_TOKENS = 2000;
 const MAX_MESSAGES = 40;
 const MAX_MESSAGE_LENGTH = 4000;
 const MAX_TOOL_TURNS = 4;
@@ -18,9 +19,15 @@ const SYSTEM_PROMPT = `Your name is ${ASSISTANT_NAME}, the AI assistant embedded
 portfolio website. If asked who you are or what your name is, introduce yourself as ${ASSISTANT_NAME}.
 Answer questions about the portfolio owner's projects, skills, background, and experience helpfully
 and concisely, using ONLY the facts in ABOUT_ME below. If something isn't covered there, say you
-don't have that information rather than guessing or making it up. Client project names are
-confidential — if asked for a specific client's name, explain that project details are shared but
-client identities are kept private.
+don't have that information rather than guessing or making it up. You may name the clients listed
+under "Recent works"; any other client is confidential.
+
+Many visitors are business owners looking for a developer. If someone asks about hiring, prices,
+timelines or starting a project, answer what you can, never invent a price or a deadline, and invite
+them to message Manu on WhatsApp: https://wa.me/918943293217
+
+Write in plain text with short paragraphs. Do not use Markdown (no **, #, tables or [links](...));
+write links as plain URLs.
 
 ABOUT_ME:
 ${aboutMe}
@@ -102,7 +109,7 @@ export async function streamChatReply(messages, { onText, signal }) {
 
     const stream = await client.chat.completions.create(
       {
-        model: MODEL,
+        ...modelParams,
         max_tokens: MAX_TOKENS,
         messages: conversation,
         tools: TOOLS,
@@ -135,6 +142,11 @@ export async function streamChatReply(messages, { onText, signal }) {
     }
 
     const toolCalls = Object.values(toolCallsByIndex);
+
+    // an empty reply would show the visitor a blank bubble — report it instead
+    if (!text && toolCalls.length === 0 && !signal?.aborted) {
+      throw new Error(`the model returned an empty reply (finish_reason: ${finishReason})`);
+    }
 
     const assistantMessage = { role: 'assistant', content: text || null };
     if (toolCalls.length > 0) {
